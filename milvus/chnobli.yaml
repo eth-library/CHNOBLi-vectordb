@@ -1,0 +1,8 @@
+# Milvus settings shared by every stack; applied on top of the image's milvus.yaml.
+queryNode:
+  segcore:
+    tieredStorage:
+      warmup:
+        # Embeddings are mostly fetched by text_id, which never touches the vector
+        # index, so it is read on the first search instead of at every load.
+        vectorIndex: disable
