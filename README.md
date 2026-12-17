@@ -79,6 +79,17 @@ docker compose ps          # all services should show "healthy" or "running"
 
 Open the Attu web UI at **http://localhost:8001** — connect to `milvus:19530` (no credentials needed for the sandbox).
 
+### Milvus settings
+
+`milvus/chnobli.yaml` is mounted as `/milvus/configs/user.yaml`, which Milvus applies on top of its
+default configuration. It keeps the vector index out of memory until the first similarity search, so
+loading a collection just to fetch embeddings by ID stays fast and light. The trade-off is that the
+first search after each load is slower. Recreate the container after editing the file:
+
+```bash
+docker compose up -d --force-recreate milvus
+```
+
 ### Stop and clean up
 
 ```bash
