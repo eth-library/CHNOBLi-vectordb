@@ -6,3 +6,13 @@ queryNode:
         # Embeddings are mostly fetched by text_id, which never touches the vector
         # index, so it is read on the first search instead of at every load.
         vectorIndex: disable
+      # Cap the cache of fetched vectors. Above the high watermark, data is evicted
+      # until usage is back under the low one. The ratios are fractions of the
+      # memory or disk Milvus may use.
+      evictionEnabled: true
+      backgroundEvictionEnabled: true # required for cacheTtl
+      cacheTtl: 3600 # seconds; evict data that hasn't been accessed for an hour
+      # memoryLowWatermarkRatio: 0.75
+      # memoryHighWatermarkRatio: 0.8
+      # diskLowWatermarkRatio: 0.75
+      # diskHighWatermarkRatio: 0.8
