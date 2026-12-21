@@ -48,6 +48,7 @@ services:
       MINIO_ADDRESS: minio:9000
     volumes:
       - milvus_data:/var/lib/milvus
+      - ./milvus/chnobli.yaml:/milvus/configs/user.yaml:ro
     ports:
       - "19530:19530"   # Milvus gRPC / SDK port
       - "9091:9091"     # Milvus metrics / health port
