@@ -397,7 +397,8 @@ def compare_vector_to_text_ids_multiplexed(  # type: ignore
             }
         )
 
-    collection.release()
+    # The collection stays loaded: releasing it would drop the vectors cached for
+    # the next call and fail any query still running on it.
     return results
 
 def export_collection(
